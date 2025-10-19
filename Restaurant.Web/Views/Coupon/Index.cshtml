@@ -1,0 +1,32 @@
+﻿@model IEnumerable<Restaurant.Web.Models.CouponDto>
+@{
+    ViewData["Title"] = "Index";
+}
+
+ <div>
+    <a asp-action="Create" class="btn btn-primary">Add New</a>
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">S.N.</th>
+                <th scope="col">@Html.LabelFor(x => x.FirstOrDefault().CouponCode)</th>
+                <th scope="col">@Html.LabelFor(x => x.FirstOrDefault().Discount)</th>
+                <th scope="col">@Html.LabelFor(x => x.FirstOrDefault().MinAmmount)</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var coupon in Model)
+            {
+                <tr>
+                    <th scope="row">@coupon.Id</th>
+                    <td>@coupon.CouponCode</td>
+                    <td>@coupon.Discount</td>
+                    <td>@coupon.MinAmmount</td>
+                    <td><a asp-action="Delete" asp-route-id="@coupon.Id" class="btn btn-danger">Delete</a></td>
+                </tr>
+            }
+
+        </tbody>
+    </table>
+ </div>

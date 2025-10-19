@@ -1,0 +1,30 @@
+﻿@model Restaurant.Web.Models.CouponDto
+@{
+    ViewData["Title"] = "Create";
+}
+
+<div>
+    <form asp-action="Create" method="post"> 
+        <div class="mb-3">
+            <label asp-for="CouponCode"></label>
+            <input asp-for="CouponCode" class="form-control" />
+            <span asp-validation-for="CouponCode" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="MinAmmount"></label>
+            <input asp-for="MinAmmount" class="form-control" />
+            <span asp-validation-for="MinAmmount" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Discount"></label>
+            <input asp-for="Discount" class="form-control" />
+            <span asp-validation-for="Discount" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a asp-action="Index" class="btn btn-primary">Back</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_validationscriptspartial" />
+}
